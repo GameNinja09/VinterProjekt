@@ -1,27 +1,28 @@
 ﻿/*
-Dungeon crawler spel
+Fack allt annat om vad jag tänkte innan, OVERHAUL.
 
-på ett 4x3 bräde spawnar det 8 rum, kanske slumpade
-börja i ett rum
-spawna två vaser/kistor i två olika rum. Nyckeln finns i en av vaserna.
+Cutscene:
+    Du är blå cirkel som på något sätt befinner sig i en röd triangel-fabrik.
 
-spawna en nyckel i något av rummen
+    En AI får syn på dig och säger "a circle?? osv." 
+    chefen för placet (också en AI) dyker upp och tycker "OH HELL NAW!! GET THAT SHIT OUT OF HERE"
 
-gå runt från de olika rummen, men inte teleportera. A<->B<->C osv
+GP:
+    bullet-hell style zelda bossfight där du för det mesta undviker lasrar och pistolskott (project buzzkill), kanske måste blocka. Blocken får gå på en timer
+
 */
 
 
+using System.Numerics;
 using Raylib_cs;
 
-Char p1 = new(); 
+Char p1 = new();
 
 Room r1 = new();
 
+Vector2 movement = new(0, 0);
 
-
-
-
-Raylib.InitWindow(1000, 800, "Dungeon crawler");
+Raylib.InitWindow(1000, 800, "A circle?? In the triangle factory??");
 Raylib.SetTargetFPS(60);
 
 
@@ -31,6 +32,17 @@ while (!Raylib.WindowShouldClose())
     Raylib.BeginDrawing();
     r1.Draw();
     p1.DrawChar();
+
+    movement = Vector2.Zero;
+    if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10; 
+    if (Raylib.IsKeyDown(KeyboardKey.Left) || Raylib.IsKeyDown(KeyboardKey.A) ) movement.X = -10;
+    if (Raylib.IsKeyDown(KeyboardKey.Up) || Raylib.IsKeyDown(KeyboardKey.W)) movement.Y = -10;
+    if (Raylib.IsKeyDown(KeyboardKey.Down) || Raylib.IsKeyDown(KeyboardKey.S)) movement.Y = 10;
+
+
+    p1.position += movement;
+
+    
 
     Raylib.EndDrawing();
 }
@@ -56,11 +68,19 @@ class Room
 
 class Char
 {
-    Color HFärg = new(145, 232, 23);
-    Rectangle Size = new(450, 350, 50, 50);
+    public Vector2 position= new(450, 600);
+    
+    Color PCol = new(0, 159, 224);
+
+    int Rad = 30;
+
+    // int XPos = 450;
+    // int YPos = 600;
+
+    // Size = new(450, 350, 50, 50);
 
     public void DrawChar()
     {
-        Raylib.DrawRectangleRec(Size, HFärg);
+        Raylib.DrawCircleV(position, Rad, PCol); //XPos, YPos, Rad, col
     }
 }
