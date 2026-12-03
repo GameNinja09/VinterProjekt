@@ -22,6 +22,12 @@ Room r1 = new();
 
 Vector2 movement = new(0, 0);
 
+float speed = 10f;
+
+bool Collide = false;
+
+Rectangle yes = new(700, 200, 500, 6);
+
 Raylib.InitWindow(1000, 800, "A circle?? In the triangle factory??");
 Raylib.SetTargetFPS(60);
 
@@ -39,22 +45,24 @@ while (!Raylib.WindowShouldClose())
     if (Raylib.IsKeyDown(KeyboardKey.Up) || Raylib.IsKeyDown(KeyboardKey.W)) movement.Y = -10;
     if (Raylib.IsKeyDown(KeyboardKey.Down) || Raylib.IsKeyDown(KeyboardKey.S)) movement.Y = 10;
 
+    if(movement.Length() > 0) movement = Vector2.Normalize(movement);
 
+    movement *= speed;
     p1.position += movement;
 
-    
+    if(Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, yes))
 
     Raylib.EndDrawing();
 }
 
 class Room
 {
-    Color ground = new(67, 75, 94);
-    Color Wallcolor = new(28, 41, 71);
-    Rectangle LeftWall = new(0, 0, 50, 800);
-    Rectangle RightWall = new(950, 0, 50, 800);
-    Rectangle TopWall = new(0, 0, 1000, 50);
-    Rectangle BottomWall = new(0, 750, 1000, 50);
+    Color ground = new(194, 194, 194);
+    Color Wallcolor = new(94, 94, 94);
+    public Rectangle LeftWall = new(0, 0, 50, 800);
+    public Rectangle RightWall = new(950, 0, 50, 800);
+    public Rectangle TopWall = new(0, 0, 1000, 50);
+    public Rectangle BottomWall = new(0, 750, 1000, 50);
 
     public void Draw()
     {
@@ -70,15 +78,8 @@ class Char
 {
     public Vector2 position= new(450, 600);
     
-    Color PCol = new(0, 159, 224);
-
-    int Rad = 30;
-
-    // int XPos = 450;
-    // int YPos = 600;
-
-    // Size = new(450, 350, 50, 50);
-
+    public Color PCol = new(0, 159, 224);
+    public int Rad = 30;
     public void DrawChar()
     {
         Raylib.DrawCircleV(position, Rad, PCol); //XPos, YPos, Rad, col
