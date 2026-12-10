@@ -26,10 +26,12 @@ float speed = 10f;
 
 bool Collide = false;
 
-Rectangle yes = new(700, 200, 500, 6);
+float RanLXpos = Random.Shared.Next(1000);
+float RanLYPos = Random.Shared.Next(800);
 
 Raylib.InitWindow(1000, 800, "A circle?? In the triangle factory??");
 Raylib.SetTargetFPS(60);
+
 
 
 
@@ -40,17 +42,29 @@ while (!Raylib.WindowShouldClose())
     p1.DrawChar();
 
     movement = Vector2.Zero;
-    if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10; 
-    if (Raylib.IsKeyDown(KeyboardKey.Left) || Raylib.IsKeyDown(KeyboardKey.A) ) movement.X = -10;
+    if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10;
+    if (Raylib.IsKeyDown(KeyboardKey.Left) || Raylib.IsKeyDown(KeyboardKey.A)) movement.X = -10;
     if (Raylib.IsKeyDown(KeyboardKey.Up) || Raylib.IsKeyDown(KeyboardKey.W)) movement.Y = -10;
     if (Raylib.IsKeyDown(KeyboardKey.Down) || Raylib.IsKeyDown(KeyboardKey.S)) movement.Y = 10;
 
-    if(movement.Length() > 0) movement = Vector2.Normalize(movement);
+    if (movement.Length() > 0) movement = Vector2.Normalize(movement);
 
     movement *= speed;
     p1.position += movement;
 
-    if(Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, yes))
+    if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.LeftWall))
+        p1.position.X = 80;
+
+    if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.RightWall))
+        p1.position.X = 920;
+
+    if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.TopWall))
+        p1.position.Y = 80;
+
+    if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.BottomWall))
+        p1.position.Y = 720;
+
+
 
     Raylib.EndDrawing();
 }
@@ -76,12 +90,18 @@ class Room
 
 class Char
 {
-    public Vector2 position= new(450, 600);
-    
+    public Vector2 position = new(450, 600);
+
     public Color PCol = new(0, 159, 224);
     public int Rad = 30;
     public void DrawChar()
     {
         Raylib.DrawCircleV(position, Rad, PCol); //XPos, YPos, Rad, col
     }
+}
+
+class Atk
+{
+    Color LCol = new (252, 198, 3);
+    Rectangle HLazer = new();
 }
