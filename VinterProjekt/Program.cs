@@ -16,22 +16,25 @@ GP:
 using System.Numerics;
 using Raylib_cs;
 
-Char p1 = new();
-
-Room r1 = new();
-
 Vector2 movement = new(0, 0);
 
 float speed = 10f;
 
 bool Collide = false;
 
-float RanLXpos = Random.Shared.Next(1000);
+float RanLXPos = Random.Shared.Next(1001);
 float RanLYPos = Random.Shared.Next(800);
+
+Char p1 = new();
+
+Room r1 = new();
+
+Atk L1 = new(RanLXPos, RanLYPos);
+
+
 
 Raylib.InitWindow(1000, 800, "A circle?? In the triangle factory??");
 Raylib.SetTargetFPS(60);
-
 
 
 
@@ -40,6 +43,7 @@ while (!Raylib.WindowShouldClose())
     Raylib.BeginDrawing();
     r1.Draw();
     p1.DrawChar();
+    L1.DrawL();
 
     movement = Vector2.Zero;
     if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10;
@@ -64,7 +68,7 @@ while (!Raylib.WindowShouldClose())
     if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.BottomWall))
         p1.position.Y = 720;
 
-
+    Atk a= new(RanLXPos, RanLYPos);
 
     Raylib.EndDrawing();
 }
@@ -100,8 +104,23 @@ class Char
     }
 }
 
-class Atk
+class Atk (float RanLXPos, float RanLYPos) // 
 {
     Color LCol = new (252, 198, 3);
-    Rectangle HLazer = new();
+    Rectangle HLazer = new(RanLXPos, 0, 50,200);
+    Rectangle VLazer = new(0, RanLYPos, 200, 50);
+    public void DrawL()
+    {
+        int LRandom = Random.Shared.Next(2);
+        if(LRandom == 0)
+        {
+            Raylib.DrawRectangleRec(HLazer, LCol);
+        }
+        if(LRandom == 1)
+        {
+            Raylib.DrawRectangleRec(VLazer, LCol);
+        }
+        
+    }
+    
 }
