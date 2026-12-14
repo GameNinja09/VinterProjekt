@@ -22,15 +22,17 @@ float speed = 10f;
 
 bool Collide = false;
 
-float RanLXPos = Random.Shared.Next(1001);
-float RanLYPos = Random.Shared.Next(800);
+
+
+float timeSincelastL = 0f;
+float timeBetweenL = 100f;
+
 
 Char p1 = new();
 
 Room r1 = new();
 
-Atk L1 = new(RanLXPos, RanLYPos);
-
+Atk L1 = new();
 
 
 Raylib.InitWindow(1000, 800, "A circle?? In the triangle factory??");
@@ -43,7 +45,7 @@ while (!Raylib.WindowShouldClose())
     Raylib.BeginDrawing();
     r1.Draw();
     p1.DrawChar();
-    L1.DrawL();
+
 
     movement = Vector2.Zero;
     if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10;
@@ -68,7 +70,21 @@ while (!Raylib.WindowShouldClose())
     if (Raylib.CheckCollisionCircleRec(p1.position, p1.Rad, r1.BottomWall))
         p1.position.Y = 720;
 
-    Atk a= new(RanLXPos, RanLYPos);
+
+    // Atk a = new();
+
+    timeSincelastL = timeSincelastL + 0.5f;
+    if (timeSincelastL > timeBetweenL)
+    {
+        L1.DrawL();
+        L1.Move();
+
+        timeSincelastL = 0;
+    }
+
+
+    // timeSincelastL +=
+    //time.deltaTime
 
     Raylib.EndDrawing();
 }
@@ -104,23 +120,37 @@ class Char
     }
 }
 
-class Atk (float RanLXPos, float RanLYPos) // 
+class Atk // 
 {
-    Color LCol = new (252, 198, 3);
-    Rectangle HLazer = new(RanLXPos, 0, 50,200);
-    Rectangle VLazer = new(0, RanLYPos, 200, 50);
+    Color LCol = new(252, 198, 3);
+    Rectangle HLazer;
+    Rectangle VLazer;
+
+    public Atk() {
+        Move();
+    }
+
+    public void Move ()
+    {
+        float RanLXPos = Random.Shared.Next(1001);
+        float RanLYPos = Random.Shared.Next(801);
+
+        HLazer = new(RanLXPos, 0, 50, 200);
+        VLazer = new(0, RanLYPos, 200, 50);
+    }
+
     public void DrawL()
     {
         int LRandom = Random.Shared.Next(2);
-        if(LRandom == 0)
+        if (LRandom == 0)
         {
             Raylib.DrawRectangleRec(HLazer, LCol);
         }
-        if(LRandom == 1)
+        if (LRandom == 1)
         {
             Raylib.DrawRectangleRec(VLazer, LCol);
         }
-        
+
     }
-    
+
 }
