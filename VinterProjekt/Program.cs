@@ -55,7 +55,7 @@ while (!Raylib.WindowShouldClose())
     r1.Draw();
     p1.DrawChar();
 
-    
+
 
     movement = Vector2.Zero;
     if (Raylib.IsKeyDown(KeyboardKey.Right) || Raylib.IsKeyDown(KeyboardKey.D)) movement.X = 10;
@@ -148,7 +148,7 @@ class Laser
     public void Update()
     {
         rect.Position += direction * speed; //rektangelns position är beroende på dess rikting (höfer eller neråt) och farten
-        if (rect.Position.X > Raylib.GetScreenWidth() || rect.Position.Y > Raylib.GetScreenHeight()) 
+        if (rect.Position.X > Raylib.GetScreenWidth() || rect.Position.Y > Raylib.GetScreenHeight())
         {
             Reposition(); //kör reposition då hela lasern åker utanför skärmen
         }
@@ -156,15 +156,16 @@ class Laser
 
     public void Reposition()
     {
-        rect.X = Random.Shared.Next(0, (int)(direction.Y * Raylib.GetScreenWidth() + 1)) - 50;
-
         int height = Raylib.GetScreenHeight();
+
+        rect.X = Random.Shared.Next(0, (int)(direction.Y * Raylib.GetScreenWidth() /*+ 1*/)) - 50; //får ta och fråga micke angående +1
         rect.Y = Random.Shared.Next(0, (int)(direction.X * height + 1));
+        /*då reposition() körs så slumpas ett tal mellan noll och en y-position, där spawnar lasern*/
     }
 
     public void Draw()
     {
-        Raylib.DrawRectangleRec(rect, LCol);
+        Raylib.DrawRectangleRec(rect, LCol); //rita ut lasern med rect och LCol
     }
 }
 
@@ -209,9 +210,28 @@ class Laser
 class fall
 {
     Color PitCol = new(0, 0, 0);
-    Rectangle pit = new(100, 500, 100, 100);
+    // Rectangle pit = new(100, 500, 100, 100);
+    Rectangle rect;
+    int FXPos = Random.Shared.Next(50, Raylib.GetScreenWidth() - 50);
+    int FYPos = Random.Shared.Next(50, Raylib.GetScreenHeight() - 50);
+
+    public fall(/*int FX, int FY*/)
+    {
+        // FXPos = FX;
+        // FYPos = FY;
+
+        rect = new(FXPos, FYPos, 100, 100);
+    }
+
     public void Draw()
     {
-        Raylib.DrawRectangleRec(pit, PitCol);
+        Raylib.DrawRectangleRec(rect, PitCol);
     }
+
+    public void placeIt()
+    {
+        int FXPos = Random.Shared.Next(50, Raylib.GetScreenWidth() - 50);
+        int FYPos = Random.Shared.Next(50, Raylib.GetScreenHeight() - 50);
+    }
+
 }
